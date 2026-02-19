@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EasyBee Voice Agent</title>
+  <link rel="stylesheet" href="voice-agent-figma.css">
+</head>
+<body class="voice-page is-idle">
+  <main class="voice-page-shell">
+    <!-- Launcher: compact orb by default, becomes pill on hover, click opens card -->
+    <button
+      class="voice-launcher"
+      type="button"
+      aria-label="Test our Voice Agent"
+    >
+      <span class="orb orb--compact">
+        <svg class="orb-svg orb-svg--compact" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 95 95" fill="none" aria-hidden="true">
+          <g filter="url(#orb-default-0)">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M38.9715 71.402C42.3381 69.8639 43.8158 62.877 47.2859 64.1553C50.6048 65.3779 45.7326 72.1222 48.1152 74.7702C50.5265 77.45 56.4013 73.7709 58.5492 76.6731C60.2962 79.0336 56.4598 82.0894 55.6267 84.9195C54.9379 87.2593 55.1229 89.804 54.0418 91.9852C52.9371 94.2138 50.8099 95.6408 49.3268 97.6294C47.3259 100.312 46.5387 104.07 43.7157 105.83C40.8784 107.599 36.8305 108.896 33.9353 107.227C30.7037 105.363 31.6796 99.7452 28.8724 97.2708C26.401 95.0924 20.5664 97.7011 19.545 94.542C18.382 90.9449 25.0956 88.4287 24.7934 84.6548C24.502 81.015 18.6283 79.8479 18.0796 76.239C17.6026 73.1016 19.3038 68.9171 22.2338 67.8189C25.8699 66.4561 29.6374 69.6739 33.4295 70.4857C35.2812 70.8821 37.2455 72.1905 38.9715 71.402Z" fill="#F7941D"/>
+          </g>
+          <g filter="url(#orb-default-1)">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M45.6654 0.00114689C48.9613 -0.0711887 51.2146 3.29614 54.0048 5.01965C56.4679 6.54119 59.0373 7.77573 61.2519 9.62918C63.6587 11.6435 66.0894 13.683 67.6093 16.4056C69.2463 19.338 72.3341 23.2236 70.3642 25.9516C67.7473 29.5755 59.8276 26.3012 57.6511 30.1956C55.4025 34.2193 64.3133 40.7881 60.5504 43.5121C56.8036 46.2245 53.2169 36.741 48.5613 36.776C45.1548 36.8016 44.6265 43.0352 41.2793 43.6568C38.4173 44.1882 35.3218 41.9232 33.7278 39.5304C32.0683 37.0392 34.5862 33.0785 32.687 30.7581C30.2837 27.8219 24.8314 28.7753 22.4853 25.7949C20.2716 22.9827 19.2603 18.7111 20.6072 15.4124C21.9767 12.0586 26.2002 10.8556 29.3495 8.98458C31.9241 7.45497 34.8656 6.82728 37.4904 5.38209C40.3836 3.78914 42.3489 0.0739337 45.6654 0.00114689Z" fill="#F77B1D"/>
+          </g>
+          <g filter="url(#orb-default-2)">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M74.9715 62.402C78.3381 60.8639 79.8158 53.877 83.2859 55.1553C86.6048 56.3779 81.7326 63.1222 84.1152 65.7702C86.5265 68.45 92.4013 64.7709 94.5492 67.6731C96.2962 70.0336 92.4598 73.0894 91.6267 75.9195C90.9379 78.2593 91.1229 80.804 90.0418 82.9852C88.9371 85.2138 86.8099 86.6408 85.3268 88.6294C83.3259 91.3121 82.5387 95.07 79.7157 96.8302C76.8784 98.5994 72.8305 99.896 69.9353 98.2265C66.7037 96.3629 67.6796 90.7452 64.8724 88.2708C62.401 86.0924 56.5664 88.7011 55.545 85.542C54.382 81.9449 61.0956 79.4287 60.7934 75.6548C60.502 72.015 54.6283 70.8479 54.0796 67.239C53.6026 64.1016 55.3038 59.9171 58.2338 58.8189C61.8699 57.4561 65.6374 60.6739 69.4295 61.4857C71.2812 61.8821 73.2455 63.1905 74.9715 62.402Z" fill="#F7941D"/>
+          </g>
+          <g filter="url(#orb-default-3)">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M58.9945 7.40196C62.5253 5.8639 64.0751 -1.12297 67.7145 0.155319C71.1953 1.37788 66.0854 8.12224 68.5842 10.7702C71.1131 13.45 77.2745 9.77089 79.5272 12.6731C81.3595 15.0336 77.3358 18.0894 76.4621 20.9195C75.7397 23.2593 75.9338 25.804 74.7999 27.9852C73.6414 30.2138 71.4104 31.6408 69.8549 33.6294C67.7565 36.3121 66.9308 40.07 63.9701 41.8302C60.9944 43.5994 56.7491 44.896 53.7127 43.2265C50.3233 41.3629 51.3469 35.7452 48.4028 33.2708C45.8108 31.0924 39.6916 33.7011 38.6203 30.542C37.4006 26.9449 44.4417 24.4287 44.1248 20.6548C43.8192 17.015 37.659 15.8479 37.0835 12.239C36.5833 9.10162 38.3674 4.91708 41.4403 3.81891C45.2538 2.45608 49.205 5.67394 53.1822 6.48573C55.1242 6.88212 57.1843 8.19049 58.9945 7.40196Z" fill="#F7941D"/>
+          </g>
+          <g filter="url(#orb-default-4)">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M74.3691 23.079C78.3994 23.5263 80.8941 28.105 84.7692 29.3912C90.8562 31.4116 99.8431 26.7951 103.231 32.6591C106.415 38.1698 98.7961 44.3412 96.9932 50.5485C95.5649 55.466 96.8152 61.356 93.7531 65.2916C90.6833 69.2369 85.562 70.2269 80.9025 71.229C76.5743 72.1598 72.0867 72.4824 67.9398 70.843C63.9326 69.2588 61.5109 65.1844 58.204 62.2554C54.0585 58.5837 46.6241 57.2244 46.0353 51.4421C45.4401 45.5961 52.5171 42.4772 55.7068 37.7297C58.1243 34.1314 59.1889 29.5283 62.5105 26.9207C65.9247 24.2403 70.1814 22.6142 74.3691 23.079Z" fill="#5DC9DB"/>
+          </g>
+          <g filter="url(#orb-default-5)">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M13.1105 23.2015C16.4058 23.413 18.5654 26.755 21.7577 27.5974C26.7721 28.9206 33.964 25.2016 36.887 29.4759C39.6339 33.4927 33.5996 38.3308 32.3038 43.019C31.2773 46.7331 32.4597 51.0917 30.075 54.1225C27.6844 57.1608 23.5403 58.0553 19.7727 58.9449C16.2731 59.7712 12.6266 60.1483 9.20316 59.0505C5.89496 57.9897 3.8089 55.0219 1.03365 52.936C-2.44531 50.3212 -8.53888 49.5324 -9.17943 45.2341C-9.82702 40.8884 -4.14924 38.3453 -1.68322 34.7046C0.185868 31.9452 0.924888 28.4768 3.55792 26.4294C6.26439 24.325 9.68639 22.9818 13.1105 23.2015Z" fill="#5DC9DB"/>
+          </g>
+          <g filter="url(#orb-default-6)">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M49.1557 33.0011C52.2577 32.9337 54.3785 36.0714 57.0045 37.6774C59.3228 39.0952 61.741 40.2456 63.8253 41.9726C66.0905 43.8496 68.3782 45.7501 69.8087 48.287C71.3495 51.0195 74.2556 54.6402 72.4016 57.1822C69.9386 60.559 62.4848 57.5079 60.4364 61.1368C58.32 64.8861 66.7066 71.0071 63.1651 73.5454C59.6387 76.0728 56.263 67.236 51.8813 67.2685C48.6751 67.2924 48.1779 73.101 45.0276 73.6802C42.3339 74.1754 39.4205 72.0648 37.9203 69.8351C36.3584 67.5138 38.7282 63.8231 36.9407 61.661C34.6788 58.925 29.5472 59.8134 27.3391 57.0362C25.2556 54.4157 24.3038 50.4354 25.5715 47.3616C26.8604 44.2364 30.8355 43.1154 33.7995 41.372C36.2227 39.9467 38.9912 39.3618 41.4616 38.0151C44.1845 36.5308 46.0343 33.0689 49.1557 33.0011Z" fill="#F77B1D"/>
+          </g>
+          <defs>
+            <filter id="orb-default-0" x="-2" y="44" width="81" height="84" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+              <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+              <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+              <feGaussianBlur stdDeviation="10" result="effect1_foregroundBlur_52_13"/>
+            </filter>
+            <filter id="orb-default-1" x="0" y="-20" width="91" height="84" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+              <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+              <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+              <feGaussianBlur stdDeviation="10" result="effect1_foregroundBlur_52_13"/>
+            </filter>
+            <filter id="orb-default-2" x="34" y="35" width="81" height="84" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+              <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+              <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+              <feGaussianBlur stdDeviation="10" result="effect1_foregroundBlur_52_13"/>
+            </filter>
+            <filter id="orb-default-3" x="17" y="-20" width="83" height="84" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+              <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+              <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+              <feGaussianBlur stdDeviation="10" result="effect1_foregroundBlur_52_13"/>
+            </filter>
+            <filter id="orb-default-4" x="26" y="3" width="98" height="89" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+              <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+              <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+              <feGaussianBlur stdDeviation="10" result="effect1_foregroundBlur_52_13"/>
+            </filter>
+            <filter id="orb-default-5" x="-29.2305" y="3.17822" width="86.8262" height="76.5522" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+              <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+              <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+              <feGaussianBlur stdDeviation="10" result="effect1_foregroundBlur_52_13"/>
+            </filter>
+            <filter id="orb-default-6" x="5" y="13" width="88" height="81" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+              <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+              <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+              <feGaussianBlur stdDeviation="10" result="effect1_foregroundBlur_52_13"/>
+            </filter>
+          </defs>
+        </svg>
+      </span>
+      <span class="voice-launcher__label">Test our Voice Agent</span>
+    </button>
+
+    <!-- Full voice assistant panel (Property 1 = full) -->
+    <section
+      class="voice-card"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="voice-card-title"
+      aria-hidden="true"
+    >
+      <!-- Timer and close button row -->
+      <header class="voice-card__header">
+        <div class="voice-timer" aria-live="polite">
+          <span id="voice-timer-label">0:01</span>
+        </div>
+        <button
+          class="voice-close"
+          type="button"
+          aria-label="Close voice assistant"
+        >
+          ×
+        </button>
+      </header>
+
+      <!-- Glowing orb (same design as default, larger) -->
+      <div class="voice-card__orb-wrapper">
+        <div class="orb orb--large">
+          <svg class="orb-svg orb-svg--large" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 95 95" fill="none" aria-hidden="true">
+            <g filter="url(#orb-large-0)">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M38.9715 71.402C42.3381 69.8639 43.8158 62.877 47.2859 64.1553C50.6048 65.3779 45.7326 72.1222 48.1152 74.7702C50.5265 77.45 56.4013 73.7709 58.5492 76.6731C60.2962 79.0336 56.4598 82.0894 55.6267 84.9195C54.9379 87.2593 55.1229 89.804 54.0418 91.9852C52.9371 94.2138 50.8099 95.6408 49.3268 97.6294C47.3259 100.312 46.5387 104.07 43.7157 105.83C40.8784 107.599 36.8305 108.896 33.9353 107.227C30.7037 105.363 31.6796 99.7452 28.8724 97.2708C26.401 95.0924 20.5664 97.7011 19.545 94.542C18.382 90.9449 25.0956 88.4287 24.7934 84.6548C24.502 81.015 18.6283 79.8479 18.0796 76.239C17.6026 73.1016 19.3038 68.9171 22.2338 67.8189C25.8699 66.4561 29.6374 69.6739 33.4295 70.4857C35.2812 70.8821 37.2455 72.1905 38.9715 71.402Z" fill="#F7941D"/>
+            </g>
+            <g filter="url(#orb-large-1)">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M45.6654 0.00114689C48.9613 -0.0711887 51.2146 3.29614 54.0048 5.01965C56.4679 6.54119 59.0373 7.77573 61.2519 9.62918C63.6587 11.6435 66.0894 13.683 67.6093 16.4056C69.2463 19.338 72.3341 23.2236 70.3642 25.9516C67.7473 29.5755 59.8276 26.3012 57.6511 30.1956C55.4025 34.2193 64.3133 40.7881 60.5504 43.5121C56.8036 46.2245 53.2169 36.741 48.5613 36.776C45.1548 36.8016 44.6265 43.0352 41.2793 43.6568C38.4173 44.1882 35.3218 41.9232 33.7278 39.5304C32.0683 37.0392 34.5862 33.0785 32.687 30.7581C30.2837 27.8219 24.8314 28.7753 22.4853 25.7949C20.2716 22.9827 19.2603 18.7111 20.6072 15.4124C21.9767 12.0586 26.2002 10.8556 29.3495 8.98458C31.9241 7.45497 34.8656 6.82728 37.4904 5.38209C40.3836 3.78914 42.3489 0.0739337 45.6654 0.00114689Z" fill="#F77B1D"/>
+            </g>
+            <g filter="url(#orb-large-2)">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M74.9715 62.402C78.3381 60.8639 79.8158 53.877 83.2859 55.1553C86.6048 56.3779 81.7326 63.1222 84.1152 65.7702C86.5265 68.45 92.4013 64.7709 94.5492 67.6731C96.2962 70.0336 92.4598 73.0894 91.6267 75.9195C90.9379 78.2593 91.1229 80.804 90.0418 82.9852C88.9371 85.2138 86.8099 86.6408 85.3268 88.6294C83.3259 91.3121 82.5387 95.07 79.7157 96.8302C76.8784 98.5994 72.8305 99.896 69.9353 98.2265C66.7037 96.3629 67.6796 90.7452 64.8724 88.2708C62.401 86.0924 56.5664 88.7011 55.545 85.542C54.382 81.9449 61.0956 79.4287 60.7934 75.6548C60.502 72.015 54.6283 70.8479 54.0796 67.239C53.6026 64.1016 55.3038 59.9171 58.2338 58.8189C61.8699 57.4561 65.6374 60.6739 69.4295 61.4857C71.2812 61.8821 73.2455 63.1905 74.9715 62.402Z" fill="#F7941D"/>
+            </g>
+            <g filter="url(#orb-large-3)">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M58.9945 7.40196C62.5253 5.8639 64.0751 -1.12297 67.7145 0.155319C71.1953 1.37788 66.0854 8.12224 68.5842 10.7702C71.1131 13.45 77.2745 9.77089 79.5272 12.6731C81.3595 15.0336 77.3358 18.0894 76.4621 20.9195C75.7397 23.2593 75.9338 25.804 74.7999 27.9852C73.6414 30.2138 71.4104 31.6408 69.8549 33.6294C67.7565 36.3121 66.9308 40.07 63.9701 41.8302C60.9944 43.5994 56.7491 44.896 53.7127 43.2265C50.3233 41.3629 51.3469 35.7452 48.4028 33.2708C45.8108 31.0924 39.6916 33.7011 38.6203 30.542C37.4006 26.9449 44.4417 24.4287 44.1248 20.6548C43.8192 17.015 37.659 15.8479 37.0835 12.239C36.5833 9.10162 38.3674 4.91708 41.4403 3.81891C45.2538 2.45608 49.205 5.67394 53.1822 6.48573C55.1242 6.88212 57.1843 8.19049 58.9945 7.40196Z" fill="#F7941D"/>
+            </g>
+            <g filter="url(#orb-large-4)">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M74.3691 23.079C78.3994 23.5263 80.8941 28.105 84.7692 29.3912C90.8562 31.4116 99.8431 26.7951 103.231 32.6591C106.415 38.1698 98.7961 44.3412 96.9932 50.5485C95.5649 55.466 96.8152 61.356 93.7531 65.2916C90.6833 69.2369 85.562 70.2269 80.9025 71.229C76.5743 72.1598 72.0867 72.4824 67.9398 70.843C63.9326 69.2588 61.5109 65.1844 58.204 62.2554C54.0585 58.5837 46.6241 57.2244 46.0353 51.4421C45.4401 45.5961 52.5171 42.4772 55.7068 37.7297C58.1243 34.1314 59.1889 29.5283 62.5105 26.9207C65.9247 24.2403 70.1814 22.6142 74.3691 23.079Z" fill="#5DC9DB"/>
+            </g>
+            <g filter="url(#orb-large-5)">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M13.1105 23.2015C16.4058 23.413 18.5654 26.755 21.7577 27.5974C26.7721 28.9206 33.964 25.2016 36.887 29.4759C39.6339 33.4927 33.5996 38.3308 32.3038 43.019C31.2773 46.7331 32.4597 51.0917 30.075 54.1225C27.6844 57.1608 23.5403 58.0553 19.7727 58.9449C16.2731 59.7712 12.6266 60.1483 9.20316 59.0505C5.89496 57.9897 3.8089 55.0219 1.03365 52.936C-2.44531 50.3212 -8.53888 49.5324 -9.17943 45.2341C-9.82702 40.8884 -4.14924 38.3453 -1.68322 34.7046C0.185868 31.9452 0.924888 28.4768 3.55792 26.4294C6.26439 24.325 9.68639 22.9818 13.1105 23.2015Z" fill="#5DC9DB"/>
+            </g>
+            <g filter="url(#orb-large-6)">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M49.1557 33.0011C52.2577 32.9337 54.3785 36.0714 57.0045 37.6774C59.3228 39.0952 61.741 40.2456 63.8253 41.9726C66.0905 43.8496 68.3782 45.7501 69.8087 48.287C71.3495 51.0195 74.2556 54.6402 72.4016 57.1822C69.9386 60.559 62.4848 57.5079 60.4364 61.1368C58.32 64.8861 66.7066 71.0071 63.1651 73.5454C59.6387 76.0728 56.263 67.236 51.8813 67.2685C48.6751 67.2924 48.1779 73.101 45.0276 73.6802C42.3339 74.1754 39.4205 72.0648 37.9203 69.8351C36.3584 67.5138 38.7282 63.8231 36.9407 61.661C34.6788 58.925 29.5472 59.8134 27.3391 57.0362C25.2556 54.4157 24.3038 50.4354 25.5715 47.3616C26.8604 44.2364 30.8355 43.1154 33.7995 41.372C36.2227 39.9467 38.9912 39.3618 41.4616 38.0151C44.1845 36.5308 46.0343 33.0689 49.1557 33.0011Z" fill="#F77B1D"/>
+            </g>
+            <defs>
+              <filter id="orb-large-0" x="-2" y="44" width="81" height="84" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+                <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+                <feGaussianBlur stdDeviation="10" result="effect1_foregroundBlur_52_13"/>
+              </filter>
+              <filter id="orb-large-1" x="0" y="-20" width="91" height="84" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+                <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+                <feGaussianBlur stdDeviation="10" result="effect1_foregroundBlur_52_13"/>
+              </filter>
+              <filter id="orb-large-2" x="34" y="35" width="81" height="84" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+                <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+                <feGaussianBlur stdDeviation="10" result="effect1_foregroundBlur_52_13"/>
+              </filter>
+              <filter id="orb-large-3" x="17" y="-20" width="83" height="84" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+                <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+                <feGaussianBlur stdDeviation="10" result="effect1_foregroundBlur_52_13"/>
+              </filter>
+              <filter id="orb-large-4" x="26" y="3" width="98" height="89" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+                <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+                <feGaussianBlur stdDeviation="10" result="effect1_foregroundBlur_52_13"/>
+              </filter>
+              <filter id="orb-large-5" x="-29.2305" y="3.17822" width="86.8262" height="76.5522" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+                <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+                <feGaussianBlur stdDeviation="10" result="effect1_foregroundBlur_52_13"/>
+              </filter>
+              <filter id="orb-large-6" x="5" y="13" width="88" height="81" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+                <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+                <feGaussianBlur stdDeviation="10" result="effect1_foregroundBlur_52_13"/>
+              </filter>
+            </defs>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Title -->
+      <h1 id="voice-card-title" class="voice-card__title">
+        Your EasyBee Assistant
+      </h1>
+
+      <!-- Controls row -->
+      <div class="voice-card__controls" aria-label="Voice controls">
+        <button
+          class="control-button control-button--neutral"
+          type="button"
+          aria-label="Language"
+        >
+          <span class="control-button__icon control-button__icon--flag" aria-hidden="true">🇺🇸</span>
+        </button>
+
+        <button
+          class="control-button control-button--primary"
+          type="button"
+          id="voice-mic-button"
+          aria-label="Toggle microphone"
+          aria-pressed="true"
+        >
+          <span class="control-button__icon" aria-hidden="true">🎙️</span>
+        </button>
+
+        <button
+          class="control-button control-button--danger"
+          type="button"
+          id="voice-hangup-button"
+          aria-label="End session"
+        >
+          <span class="control-button__icon" aria-hidden="true">✕</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="voice-agent-figma.js"></script>
+</body>
+</html>
+
